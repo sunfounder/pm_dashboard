@@ -820,7 +820,7 @@ class PMDashboard():
         __enable_history__ = __config__['system']['enable_history']
         if 'database_retention_days' not in __config__['system']:
             __config__['system']['database_retention_days'] = 30
-        database_retention_days = __config__['system']['database_retention_days'] 
+        database_retention_days = __config__['system']['database_retention_days']
 
         if __enable_history__:
             __db__ = Database(database, log=log, retention_days=database_retention_days)
