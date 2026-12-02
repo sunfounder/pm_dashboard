@@ -32,7 +32,8 @@ AVAILABLE_PIPOWER5_EVENT = [
 ]
 
 __package_name__ = __name__.split('.')[0]
-__log_path__ = '/var/log/pironman5'
+import os as _os
+__log_path__ = _os.environ.get('SF_LOG_DIR', '/var/log/pironman5')
 __www_path__ = str(resource_files(__package_name__).joinpath('www'))
 __api_prefix__ = '/api/v1.0'
 __host__ = '0.0.0.0'
