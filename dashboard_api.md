@@ -5,6 +5,7 @@
   - [Table of Contents](#table-of-contents)
   - [Server Configuration](#server-configuration)
   - [Endpoints](#endpoints)
+    - [GET /get-api-info](#get-get-api-info)
     - [GET /get-device-info](#get-get-device-info)
     - [GET /test](#get-test)
     - [GET /test-mqtt](#get-test-mqtt)
@@ -22,6 +23,38 @@
 
 
 ## Endpoints
+
+### GET /get-api-info
+
+Returns API and software version metadata for clients
+and third-party integrations.
+
+- `api_version`: Version derived from the API URL prefix.
+- `dashboard_version`: Installed dashboard package version.
+- `device_software_version`: Device software version.
+- `device_id`: Identifier reported by the device backend.
+- `schema_version`: Version of this metadata response.
+
+Unavailable device metadata is returned as `null`.
+
+The endpoint is read-only and does not expose
+configuration paths, credentials, or arbitrary
+device metadata.
+
+Existing endpoints remain unchanged.
+
+Example response:
+
+    {
+      "status": true,
+      "data": {
+        "api_version": "1.0",
+        "dashboard_version": "2.0.5",
+        "device_software_version": "1.2.3",
+        "device_id": "pironman5",
+        "schema_version": "1.0"
+      }
+    }
 
 ### GET /get-device-info
 

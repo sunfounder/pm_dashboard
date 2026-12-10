@@ -159,6 +159,25 @@ def serve_static(path):
     return send_from_directory(f"{__app__.static_folder}/static", path)
 
 # host API
+@__app__.route(f'{__api_prefix__}/get-api-info')
+@cross_origin()
+def get_api_info():
+    from .version import __version__ as dashboard_version
+
+    device_info = __device_info__ or {}
+
+    return {
+        "status": True,
+        "data": {
+            "api_version": __api_prefix__.rsplit("/v", 1)[-1],
+            "dashboard_version": dashboard_version,
+            "device_software_version": device_info.get("version"),
+            "device_id": device_info.get("id"),
+            "schema_version": "1.0",
+        },
+    }
+
+
 @__app__.route(f'{__api_prefix__}/get-version')
 @cross_origin()
 def get_version():
