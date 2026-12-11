@@ -199,7 +199,7 @@ def test_mqtt():
         error = "[ERROR] password not found"
     else:
         mqtt_config['host'] = host
-        mqtt_config['port'] = int(host)
+        mqtt_config['port'] = int(port)
         mqtt_config['username'] = username
         mqtt_config['password'] = password
         result = _test_mqtt(mqtt_config)
