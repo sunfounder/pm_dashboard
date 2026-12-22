@@ -76,8 +76,22 @@ class Database:
             return False
 
     @staticmethod
+    def is_systemd_running():
+        """Return True when systemd is the init system of this boot.
+
+        The systemctl binary and the influxdb.service unit file can both be
+        present inside a container (Umbrel app, Home Assistant add-on) while
+        systemd is not PID 1.  Starting InfluxDB through systemctl then silently
+        fails and the dashboard has no data, so only prefer the unit when
+        systemd is really running.
+        """
+        return os.path.isdir("/run/systemd/system")
+
+    @staticmethod
     def has_systemd_service():
-        """Return True when influxd is managed by the packaged unit."""
+        """Return True when influxd is managed by the packaged unit and systemd is running."""
+        if not Database.is_systemd_running():
+            return False
         if shutil.which("systemctl") is None:
             return False
         for unit in (
@@ -100,8 +114,12 @@ class Database:
             subprocess.Popen(["systemctl", "start", "influxdb"])
             self.influx_manually_started = False
             return
-        self.log.warning("influxdb.service not found, starting influxd directly")
-        subprocess.Popen(["influxd"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        self.log.warning("influxdb.service not usable (not found or systemd is not running), starting influxd directly")
+        try:
+            subprocess.Popen(["influxd"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except Exception as e:
+            self.log.error(f"Failed to start influxd directly: {e}")
+            return
         self.influx_manually_started = True
 
     def stop_influxdb(self):
